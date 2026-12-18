@@ -37,6 +37,8 @@
   body{
     background:
       radial-gradient(ellipse 120% 60% at 50% -10%, var(--bg-2) 0%, transparent 60%),
+      radial-gradient(ellipse 70% 40% at 0% 100%, rgba(185,40,75,0.14) 0%, transparent 70%),
+      radial-gradient(ellipse 70% 40% at 100% 100%, rgba(16,110,80,0.16) 0%, transparent 70%),
       linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 45%, var(--bg-0) 100%);
     background-attachment:fixed;
     color:var(--text);
@@ -63,7 +65,7 @@
   /* =========================================================
      4. Layout & top bar
      ========================================================= */
-  .wrap{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:28px 20px 60px;}
+  .wrap{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:48px 20px 60px;}
 
   .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px;}
   .back-link{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s ease;}
@@ -211,11 +213,68 @@
   body.lang-ja span[data-lang="ja"]{display:inline;}
   body.lang-en [data-lang="en"]{display:block;}
   body.lang-en span[data-lang="en"]{display:inline;}
+
+  /* =========================================================
+     15. Christmas theme
+     ========================================================= */
+  :root{--gold:#f3d9a0;--gold-2:#e0b45c;--crimson:#e0516b;--pine:#2f9e75;}
+
+  #snow{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;}
+  #trees{position:fixed;left:0;right:0;bottom:0;width:100%;height:150px;z-index:0;pointer-events:none;opacity:.09;}
+
+  /* String lights */
+  #lights{position:absolute;top:0;left:0;right:0;height:30px;z-index:2;pointer-events:none;overflow:hidden;}
+  #lights svg{position:absolute;inset:0;width:100%;height:24px;}
+  #lights polyline{fill:none;stroke:rgba(243,217,160,.28);stroke-width:1;vector-effect:non-scaling-stroke;}
+  .bulb{position:absolute;width:6px;height:9px;margin-left:-3px;border-radius:50% 50% 55% 55%;background:currentColor;box-shadow:0 0 8px 1px currentColor;animation:glow 3.2s ease-in-out infinite;}
+  @keyframes glow{0%,100%{opacity:.35;}50%{opacity:.95;}}
+
+  /* Hero pill */
+  .xmas-pill{display:inline-block;margin:0 0 14px;padding:5px 16px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--gold);border:1px solid rgba(243,217,160,.35);background:rgba(243,217,160,.06);}
+
+  /* Sale banner */
+  .xmas-card{position:relative;overflow:hidden;text-align:center;padding:26px 20px 22px;border-radius:24px;border:1px solid rgba(243,217,160,.32);background:linear-gradient(160deg, rgba(168,85,247,.16), rgba(56,189,248,.07) 60%, rgba(224,81,107,.08));box-shadow:0 12px 40px -20px rgba(243,217,160,.35);}
+  .xmas-card::before{content:'';position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+  .xmas-card h2{font-family:'Baloo 2',sans-serif;font-size:22px;font-weight:700;margin:0 0 6px;color:var(--gold);}
+  .xmas-card p{margin:0 0 14px;font-size:13.5px;}
+  .pip{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7df,var(--gold-2));box-shadow:0 0 14px rgba(243,217,160,.55);}
+
+  /* Prices */
+  .plan-head{align-items:flex-start;}
+  .price-box{display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right;}
+  .old-price{position:relative;display:inline-block;padding:0 4px;font-size:13px;font-weight:600;color:var(--muted-2);}
+  .old-price::after{content:'';position:absolute;left:-3px;right:-3px;top:50%;height:2px;border-radius:2px;background:var(--red);transform:rotate(-14deg);}
+  .new-price{font-family:'Baloo 2',sans-serif;font-size:24px;font-weight:800;line-height:1.1;background:linear-gradient(135deg,#fff3d0,var(--gold-2));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .sale-tag{font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:2px 9px;border-radius:999px;color:#fff;background:linear-gradient(135deg,#c9304f,var(--crimson));}
+  .fee-tag{font-size:11px;color:var(--muted-2);}
+
+  /* Special Edit requirements */
+  .req{margin-top:14px;padding:14px;border-radius:14px;border:1px solid rgba(243,217,160,.32);background:rgba(243,217,160,.05);}
+  .req-title{font-family:'Baloo 2',sans-serif;font-size:14px;font-weight:700;color:var(--gold);margin:0 0 10px;}
+  .req-item{display:flex;align-items:center;gap:10px;margin-bottom:8px;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--text);font-size:13px;font-weight:600;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);transition:border-color .2s ease;}
+  .req-item:hover{border-color:rgba(243,217,160,.5);}
+  .req-item .chk{flex-shrink:0;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--gold-2);color:var(--gold);font-size:11px;display:flex;align-items:center;justify-content:center;}
+  .req-note{margin:4px 0 0 !important;font-size:12px !important;color:var(--muted-2);}
+
+  /* Notices */
+  .notice{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:14px 16px;border-radius:16px;font-size:13.5px;line-height:1.75;color:var(--text);}
+  .notice .ico{font-size:18px;flex-shrink:0;line-height:1.5;}
+  .notice p{margin:0;color:var(--text);font-size:13.5px;line-height:1.75;}
+  .notice p + p{margin-top:6px;color:var(--muted);font-size:12.5px;}
+  .notice.wait{border:1px solid rgba(243,217,160,.45);background:linear-gradient(160deg,rgba(243,217,160,.12),rgba(224,81,107,.07));}
+  .notice.fee{border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.07);}
+  .notice b{color:var(--blue);}
+
+  @media (prefers-reduced-motion: reduce){.bulb,.star{animation:none;} .bulb{opacity:.8;}}
+  @media (max-width:380px){.new-price{font-size:21px;} .plan-name{font-size:15px;}}
 </style>
 </head>
 <body class="lang-ja">
 
 <div id="stars"></div>
+<svg id="trees" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#fff"><path d="M60 150l40-95 40 95zM30 150l70-70 70 70z"/><path d="M200 150l30-70 30 70zM180 150l50-52 50 52z"/><path d="M1000 150l45-105 45 105zM970 150l75-75 75 75z"/><path d="M1130 150l30-72 30 72zM1110 150l50-55 50 55z"/><path d="M520 150l25-58 25 58zM500 150l45-45 45 45z" opacity=".6"/></g></svg>
+<div id="lights" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
 
 <div class="wrap">
 
@@ -237,11 +296,22 @@
       <span>🎬</span>
       <svg class="star-badge" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
     </div>
+    <div class="xmas-pill"><span data-lang="ja">❄ クリスマス期間限定セール ❄</span><span data-lang="en">❄ Christmas Limited Sale ❄</span></div>
     <h1 data-lang="ja">動画依頼について</h1>
     <h1 data-lang="en">Commission Info</h1>
     <p class="tagline" data-lang="ja">Dandy's World EDIT専用の依頼ページです。Alight MotionとCapCut、それぞれの強みを組み合わせて、クオリティの高いedit動画をお届けします。</p>
     <p class="tagline" data-lang="en">This page is dedicated to Dandy's World EDIT commissions. By combining the strengths of Alight Motion and CapCut, I create high-quality edit videos for every request.</p>
   </div>
+
+  <!-- Christmas sale banner -->
+  <section>
+    <div class="xmas-card">
+      <h2 data-lang="ja">🎄 クリスマスセール開催中</h2>
+      <h2 data-lang="en">🎄 Christmas Sale</h2>
+      <p data-lang="ja">セール価格は、Normal Edit・Special Editともに下記の条件を満たした方が対象です。</p>
+      <p data-lang="en">The sale price applies to both Normal Edit and Special Edit when you meet the requirements below.</p>
+    </div>
+  </section>
 
   <!-- Plan comparison -->
   <section>
@@ -250,11 +320,11 @@
     <h2 class="title" data-lang="ja">Dandy's World EDIT</h2>
     <h2 class="title" data-lang="en">Dandy's World EDIT</h2>
     <p class="sub" data-lang="ja">お支払いはPayPalのみ対応しています。</p>
-    <p class="sub" data-lang="en">Payment is accepted via PayPal only.</p>
+    <p class="sub" data-lang="en">PayPal is the only accepted payment method.</p>
 
     <div class="plans">
       <div class="plan">
-        <div class="plan-head"><span class="plan-name">NORMAL EDIT</span><span class="plan-price">$3〜5</span></div>
+        <div class="plan-head"><span class="plan-name">NORMAL EDIT</span><span class="price-box"><span class="old-price">$3〜5</span><span class="new-price">$1.50–$3.00</span><span class="sale-tag"><span data-lang="ja">CHRISTMAS SALE</span><span data-lang="en">CHRISTMAS SALE</span></span><span class="fee-tag" data-lang="ja">※送金手数料は別途</span><span class="fee-tag" data-lang="en">+ transaction fees charged separately</span></span></div>
         <div class="plan-rows">
           <div class="plan-row"><span class="k" data-lang="ja">画質</span><span class="k" data-lang="en">Quality</span><span class="v">1080P (FHD)</span></div>
           <div class="plan-row"><span class="k" data-lang="ja">フレームレート</span><span class="k" data-lang="en">Frame rate</span><span class="v">60FPS</span></div>
@@ -262,9 +332,17 @@
           <div class="plan-row"><span class="k" data-lang="ja">効果音</span><span class="k" data-lang="en">Sound effects</span><span class="v no">✕</span></div>
           <div class="plan-row"><span class="k" data-lang="ja">AI機能</span><span class="k" data-lang="en">AI features</span><span class="v no">✕</span></div>
         </div>
+        <div class="req">
+          <div class="req-title" data-lang="ja">🎁 セールの適用条件</div>
+          <div class="req-title" data-lang="en">🎁 To qualify for the sale</div>
+          <a class="req-item" href="https://www.tiktok.com/@yokukichi.and.capybara?_r=1&amp;_t=ZS-99iv04NHcZR" target="_blank" rel="noopener"><span class="chk">1</span><span><span data-lang="ja">TikTok @Yokukichi.and.capybara をフォロー</span><span data-lang="en">Follow TikTok @Yokukichi.and.capybara</span></span></a>
+          <a class="req-item" href="https://discord.gg/85ehhYxkU" target="_blank" rel="noopener"><span class="chk">2</span><span><span data-lang="ja">Discordサーバーに参加</span><span data-lang="en">Join my Discord server</span></span></a>
+          <p class="req-note" data-lang="ja">両方の条件を満たした方のみセール価格の対象です。</p>
+          <p class="req-note" data-lang="en">Both are required to get the sale price.</p>
+        </div>
       </div>
       <div class="plan special">
-        <div class="plan-head"><span class="plan-name">SPECIAL EDIT</span><span class="plan-price">$10〜20</span></div>
+        <div class="plan-head"><span class="plan-name">SPECIAL EDIT</span><span class="price-box"><span class="old-price">$10〜20</span><span class="new-price">$5–$15</span><span class="sale-tag"><span data-lang="ja">CHRISTMAS SALE</span><span data-lang="en">CHRISTMAS SALE</span></span></span></div>
         <div class="plan-rows">
           <div class="plan-row"><span class="k" data-lang="ja">画質</span><span class="k" data-lang="en">Quality</span><span class="v">4K (UHD)</span></div>
           <div class="plan-row"><span class="k" data-lang="ja">フレームレート</span><span class="k" data-lang="en">Frame rate</span><span class="v">60FPS</span></div>
@@ -272,6 +350,31 @@
           <div class="plan-row"><span class="k" data-lang="ja">効果音</span><span class="k" data-lang="en">Sound effects</span><span class="v yes">〇</span></div>
           <div class="plan-row"><span class="k" data-lang="ja">AI機能</span><span class="k" data-lang="en">AI features</span><span class="v yes">〇</span></div>
         </div>
+        <div class="req">
+          <div class="req-title" data-lang="ja">🎁 セールの適用条件</div>
+          <div class="req-title" data-lang="en">🎁 To qualify for the sale</div>
+          <a class="req-item" href="https://www.tiktok.com/@yokukichi.and.capybara?_r=1&amp;_t=ZS-99iv04NHcZR" target="_blank" rel="noopener"><span class="chk">1</span><span><span data-lang="ja">TikTok @Yokukichi.and.capybara をフォロー</span><span data-lang="en">Follow TikTok @Yokukichi.and.capybara</span></span></a>
+          <a class="req-item" href="https://discord.gg/85ehhYxkU" target="_blank" rel="noopener"><span class="chk">2</span><span><span data-lang="ja">Discordサーバーに参加</span><span data-lang="en">Join my Discord server</span></span></a>
+          <p class="req-note" data-lang="ja">両方の条件を満たした方のみセール価格の対象です。</p>
+          <p class="req-note" data-lang="en">Both are required to get the sale price.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="notice wait">
+      <span class="ico">⏳</span>
+      <div>
+        <p data-lang="ja">ご注文が多い場合、順番待ち(ウェイティングリスト)となる可能性があります。お早めにご注文いただき、枠を確保してください!</p>
+        <p data-lang="en">If there are many orders, customers may be placed on a waiting list. Please submit your order early to secure your spot!</p>
+      </div>
+    </div>
+    <div class="notice fee">
+      <span class="ico">ℹ️</span>
+      <div>
+        <p data-lang="ja"><b>重要:</b>Normal Editの料金には送金手数料は含まれていません。該当する手数料は、表示されているNormal Editの料金とは別にかかります。</p>
+        <p data-lang="en"><b>Important:</b> Normal Edit pricing is separate from transaction fees. Any applicable fees are not included in the listed Normal Edit price.</p>
+        <p data-lang="ja">送金手数料は、表示価格に上乗せして別途お支払いいただきます。</p>
+        <p data-lang="en">Transaction fees are charged separately, on top of the listed price.</p>
       </div>
     </div>
   </section>
@@ -303,9 +406,9 @@
       <div class="pay-icon">💳</div>
       <div>
         <div class="t" data-lang="ja">お支払いはPayPalのみ対応しています。</div>
-        <div class="t" data-lang="en">Payment is accepted via PayPal only.</div>
-        <div class="s" data-lang="ja">送金手数料はYokukichi側が負担するため、依頼者への追加請求はありません。</div>
-        <div class="s" data-lang="en">Transaction fees are covered by Yokukichi, so there are no extra charges for you.</div>
+        <div class="t" data-lang="en">PayPal is the only accepted payment method.</div>
+        <div class="s" data-lang="ja">Normal Editの料金には送金手数料は含まれず、別途かかります。</div>
+        <div class="s" data-lang="en">Normal Edit pricing does not include transaction fees; they are charged separately.</div>
       </div>
     </div>
   </section>
@@ -454,7 +557,7 @@
     <p class="msg" data-lang="ja">読んでくれてありがとう!一緒にお仕事できるのを楽しみにしています!</p>
     <p class="msg" data-lang="en">Thank you for reading — I hope we can work together soon!</p>
     <div class="cta-btn-row">
-      <a href="https://discord.gg/zd2TEgrTv" class="cta-btn">
+      <a href="https://discord.gg/85ehhYxkU" class="cta-btn">
         <span data-lang="ja">Discordで依頼する</span><span data-lang="en">Request on Discord</span>
       </a>
       <a href="https://www.tiktok.com/@yokukichi.and.capybara?_r=1&amp;_t=ZS-99iv04NHcZR" class="cta-btn secondary">
@@ -497,6 +600,92 @@
       }
     }
 
+    /* ---------- String lights ---------- */
+    function createLights(){
+      var box = document.getElementById('lights');
+      if(!box){ return; }
+      var n = 26, swags = 4, pts = [];
+      var colors = ['#f3d9a0', '#e0516b', '#7dd3fc', '#86efac'];
+      for(var i = 0; i < n; i++){
+        var t = i / (n - 1);
+        var y = 4 + 12 * Math.pow(Math.sin(t * Math.PI * swags), 2);
+        pts.push((t * 100).toFixed(2) + ',' + y.toFixed(2));
+        var b = document.createElement('span');
+        b.className = 'bulb';
+        b.style.left = (t * 100) + '%';
+        b.style.top = (y + 1) + 'px';
+        b.style.color = colors[i % colors.length];
+        b.style.animationDelay = (Math.random() * 3.2) + 's';
+        box.appendChild(b);
+      }
+      var svg = '<svg viewBox="0 0 100 24" preserveAspectRatio="none"><polyline points="' + pts.join(' ') + '"/></svg>';
+      box.insertAdjacentHTML('afterbegin', svg);
+    }
+
+    /* ---------- Snow ---------- */
+    function initSnow(){
+      var cv = document.getElementById('snow');
+      if(!cv || !cv.getContext){ return; }
+      var ctx = cv.getContext('2d');
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var w = 0, h = 0, flakes = [], raf = null, last = 0, resizeTimer = null;
+
+      function make(anywhere){
+        var r = Math.random() * 2 + 0.8;
+        return {x: Math.random() * w, y: anywhere ? Math.random() * h : -10, r: r,
+                vy: 12 + r * 9, ph: Math.random() * 6.28, sw: 0.4 + Math.random() * 0.7,
+                o: 0.35 + Math.random() * 0.45};
+      }
+      function resize(){
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth; h = window.innerHeight;
+        cv.width = w * dpr; cv.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var n = Math.round(Math.min(80, Math.max(28, (w * h) / 18000)));
+        if(reduce){ n = Math.min(n, 30); }
+        while(flakes.length < n){ flakes.push(make(true)); }
+        flakes.length = n;
+        if(reduce){ draw(); }
+      }
+      function draw(){
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = '#ffffff';
+        for(var i = 0; i < flakes.length; i++){
+          var f = flakes[i];
+          ctx.globalAlpha = f.o;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+      function frame(t){
+        var dt = Math.min((t - last) / 1000, 0.05);
+        last = t;
+        for(var i = 0; i < flakes.length; i++){
+          var f = flakes[i];
+          f.ph += f.sw * dt;
+          f.x += Math.sin(f.ph) * 16 * dt + 4 * dt;
+          f.y += f.vy * dt;
+          if(f.y > h + 10){ flakes[i] = make(false); }
+          else if(f.x > w + 10){ f.x = -10; }
+          else if(f.x < -10){ f.x = w + 10; }
+        }
+        draw();
+        raf = requestAnimationFrame(frame);
+      }
+      function start(){ if(!raf && !reduce){ last = performance.now(); raf = requestAnimationFrame(frame); } }
+      function stop(){ if(raf){ cancelAnimationFrame(raf); raf = null; } }
+
+      resize();
+      start();
+      window.addEventListener('resize', function(){
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(resize, 150);
+      });
+      document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
+    }
+
     /* ---------- Language (JP / EN) ---------- */
     function isValidLang(lang){
       return lang === 'ja' || lang === 'en';
@@ -533,6 +722,8 @@
 
     /* ---------- Init ---------- */
     createStars();
+    createLights();
+    initSnow();
     bindLangButtons();
     setLang(loadSavedLang());
   })();
